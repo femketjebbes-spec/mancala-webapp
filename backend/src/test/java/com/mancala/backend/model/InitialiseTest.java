@@ -1,9 +1,8 @@
-package com.mancala.backend;
+package com.mancala.backend.model;
 
-import org.junit.Test;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-import com.mancala.backend.model.Bowl;
 
 public class InitialiseTest {
     @Test

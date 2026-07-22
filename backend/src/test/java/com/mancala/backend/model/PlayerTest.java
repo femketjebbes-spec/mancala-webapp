@@ -1,10 +1,7 @@
-package com.mancala.backend;
+package com.mancala.backend.model;
 
-import org.junit.Test;
-import static org.junit.Assert.*;
-
-import com.mancala.backend.model.Player;
-import com.mancala.backend.model.Bowl;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class PlayerTest {
     @Test
