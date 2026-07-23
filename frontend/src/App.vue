@@ -1,11 +1,26 @@
-<script setup></script>
+<script setup>
+  import { ref, onMounted } from 'vue'
+  const count = ref(0)
+  async function increment(){
+    const response = await fetch('http://localhost:8080/api/counter/increment', {
+      method: 'POST'
+    })
+    const newCount = await response.json()
+    count.value = newCount
+  }
+  async function fetchCount(){
+    const response = await fetch('http://localhost:8080/api/counter')
+    const currentCount = await response.json()
+    count.value = currentCount
+  }
+  onMounted(() => {
+    fetchCount()
+  })
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <h1>{{ count }}</h1>
+  <button @click="increment">+1</button>
 </template>
 
 <style scoped></style>
