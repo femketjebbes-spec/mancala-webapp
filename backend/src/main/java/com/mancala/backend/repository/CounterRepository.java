@@ -14,4 +14,9 @@ public class CounterRepository {
         counter++;
         return counter;
     }
+
+    public int decrement() {
+        counter--;
+        return counter;
+    }
 }
