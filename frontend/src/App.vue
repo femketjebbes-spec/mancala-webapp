@@ -1,34 +1,26 @@
 <script setup>
-  import { ref, onMounted } from 'vue'
-  const count = ref(0)
-  async function increment(){
-    const response = await fetch('http://localhost:8080/api/counter/increment', {
-      method: 'POST'
-    })
-    const newCount = await response.json()
-    count.value = newCount
-  }
-  async function decrement(){
-    const response = await fetch('http://localhost:8080/api/counter/decrement', {
-      method: 'POST'
-    })
-    const newCount = await response.json()
-    count.value = newCount
-  }
-  async function fetchCount(){
-    const response = await fetch('http://localhost:8080/api/counter')
-    const currentCount = await response.json()
-    count.value = currentCount
-  }
-  onMounted(() => {
-    fetchCount()
-  })
+import Counter from './components/counter.vue'
 </script>
 
 <template>
-  <h1>{{ count }}</h1>
-  <button @click="increment">+1</button>
-  <button @click="decrement">-1</button>
+  <main>
+    <h1>Welkom bij Mancala</h1>
+    
+    <!-- Nu draait de counter geïsoleerd in z'n eigen component -->
+    <Counter />
+
+    <!-- Hier komt straks <MancalaBoard /> -->
+  </main>
 </template>
+
+<style>
+/* Globale styles voor de hele app (zoals marges of lettertype) */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: sans-serif;
+}
+</style>
 
 <style scoped></style>
