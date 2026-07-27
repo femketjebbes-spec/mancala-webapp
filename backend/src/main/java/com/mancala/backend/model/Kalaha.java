@@ -38,11 +38,11 @@ public class Kalaha {
         }
     }
 
-    protected int getContent(){
+    public int getContent(){
         return this.content;
     }
 
-    protected Player getPlayer(){
+    public Player getPlayer(){
         return this.player;
     }
 
