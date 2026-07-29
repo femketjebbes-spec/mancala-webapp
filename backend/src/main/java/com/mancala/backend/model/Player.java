@@ -31,6 +31,10 @@ public class Player {
         return this.onTurn;
     }
 
+    public void setTurn(boolean onTurn){
+        this.onTurn = onTurn;
+    }
+
     protected void setBowl(Bowl bowl){
         this.bowl = bowl;
     }

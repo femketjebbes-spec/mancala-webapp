@@ -1,5 +1,6 @@
 <script setup>
 import Counter from './components/counter.vue'
+import MancalaBoard from './components/MancalaBoard.vue'
 </script>
 
 <template>
@@ -9,7 +10,7 @@ import Counter from './components/counter.vue'
     <!-- Nu draait de counter geïsoleerd in z'n eigen component -->
     <Counter />
 
-    <!-- Hier komt straks <MancalaBoard /> -->
+    <MancalaBoard/> 
   </main>
 </template>
 

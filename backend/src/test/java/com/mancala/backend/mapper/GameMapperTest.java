@@ -38,4 +38,32 @@ public class GameMapperTest {
         assertTrue(entity.getData().contains("\"board\":[4,4,4,4,4,4,0,4,4,4,4,4,4,0]"));
     }
     
+    @Test 
+    public void Maps_entity_to_dto_game_state() {
+        Kalaha board = new Bowl("player1", "player2");
+        GameMapper mapper = new GameMapper();
+        GameStateDto dto = mapper.toDto(board);
+
+        Game entity = mapper.toEntity(dto);
+        GameStateDto dto2 = mapper.dtoFromJson(entity.getData());
+        
+        assertArrayEquals(dto.getBoard(), dto2.getBoard());
+        assertEquals(dto.getPlayer1(), dto2.getPlayer1());
+        assertEquals(dto.getPlayer2(), dto2.getPlayer2());
+        assertEquals(dto.isPlayer1Turn(), dto2.isPlayer1Turn());
+    }
+
+    @Test
+    public void Maps_entity_back_to_domain() {
+    Kalaha board = new Bowl("player1", "player2");
+    GameMapper mapper = new GameMapper();
+
+    Game entity = mapper.toEntity(board);
+    Kalaha reconstructed = mapper.toDomain(entity);
+
+    assertArrayEquals(mapper.toDto(board).getBoard(), mapper.toDto(reconstructed).getBoard());
+    assertEquals(mapper.toDto(board).getPlayer1(), mapper.toDto(reconstructed).getPlayer1());
+    assertEquals(mapper.toDto(board).getPlayer2(), mapper.toDto(reconstructed).getPlayer2());
+    assertEquals(mapper.toDto(board).isPlayer1Turn(), mapper.toDto(reconstructed).isPlayer1Turn());
+    }
 }

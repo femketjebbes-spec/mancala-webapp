@@ -6,6 +6,8 @@ public class GameStateDto {
     private String player1;
     private String player2;
     private boolean player1Turn;
+    private Long id;
+    private String winner;
 
     public GameStateDto() {
     }
@@ -49,4 +51,19 @@ public class GameStateDto {
         this.player1Turn = player1Turn;
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getWinner() {
+        return winner;
+    }
+
+    public void setWinner(String winner) {
+        this.winner = winner;
+    }
 }

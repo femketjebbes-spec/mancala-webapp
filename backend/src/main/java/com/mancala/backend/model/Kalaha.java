@@ -42,6 +42,10 @@ public class Kalaha {
         return this.content;
     }
 
+    public void setContent(int content){
+        this.content = content;
+    }
+
     public Player getPlayer(){
         return this.player;
     }
