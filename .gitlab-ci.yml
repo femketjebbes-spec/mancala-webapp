@@ -1,0 +1,7 @@
+name: Mancala CI
+
+
+on: 
+  push:
+    branches: ["cicd", "dev"]
+    
