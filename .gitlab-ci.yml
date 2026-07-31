@@ -1,7 +1,115 @@
-name: Mancala CI
+
+stages:
+  - lint
+  - build
+  - test
+  - security
 
 
-on: 
-  push:
-    branches: ["cicd", "dev"]
-    
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local="$CI_PROJECT_DIR/.m2/repository"
+  MAVEN_CLI_OPTS: "-B -ntp"
+
+
+.backend_cache: &backend_cache
+  key: "$CI_COMMIT_REF_SLUG-maven"
+  paths:
+    - .m2/repository
+ 
+.frontend_cache: &frontend_cache
+  key: "$CI_COMMIT_REF_SLUG-npm"
+  paths:
+    - frontend/.npm-cache 
+
+#LINT
+backend-lint:
+  stage: lint
+  image: eclipse-temurin:21-jdk
+  cache: *backend_cache
+  before_script:
+    - chmod +x mvnw
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS spotless:check
+
+#frontendlint nog toevoegen
+
+#BUILD
+backend-build:
+  stage: build
+  image: eclipse-temurin:21-jdk
+  cache: *backend_cache
+  before_script:
+    - chmod +x mvnw
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS clean package -DskipTests
+  artifacts:
+    paths:
+      - target/*.jar
+    expire_in: 1 day
+ 
+frontend-build:
+  stage: build
+  image: node:22
+  cache: *frontend_cache
+  before_script:
+    - cd frontend
+    - npm ci --cache .npm-cache --prefer-offline
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - frontend/dist
+    expire_in: 1 day
+
+#TEST
+backend-test:
+  stage: test
+  image: eclipse-temurin:21-jdk
+  services:
+    - docker:24-dind
+  cache: *backend_cache
+  variables:
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""
+    TESTCONTAINERS_RYUK_DISABLED: "true"
+  before_script:
+    - chmod +x mvnw
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS test
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - target/surefire-reports/*.xml
+    expire_in: 1 week
+
+#geen frontendtesten
+
+#SECURITY
+backend-dependency-check:
+  stage: security
+  image: eclipse-temurin:21-jdk
+  cache: *backend_cache
+  before_script:
+    - chmod +x mvnw
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS dependency-check:check
+  artifacts:
+    when: always
+    paths:
+      - target/dependency-check-report.html
+    expire_in: 1 week
+  allow_failure: true
+ 
+frontend-audit:
+  stage: security
+  image: node:22
+  before_script:
+    - cd frontend
+  script:
+    # npm audit werkt puur op package.json/package-lock.json,
+    # geen geïnstalleerde node_modules nodig — dus geen npm ci hier.
+    - npm audit --audit-level=high
+  allow_failure: true
+
+  
