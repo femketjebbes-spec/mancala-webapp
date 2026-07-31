@@ -1,6 +1,5 @@
 HELP.md
 target/
-.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
@@ -34,7 +33,6 @@ build/
 
 # Backend
 backend/target/
-backend/.mvn/
 *.class
 
 # Frontend
