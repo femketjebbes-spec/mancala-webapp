@@ -1,7 +1,6 @@
 package com.mancala.backend.repository;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import com.mancala.backend.entity.Game;
@@ -9,7 +8,7 @@ import com.mancala.backend.entity.Game;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-    
+
     @DataJpaTest
     public class GameRepositoryTest {
         @Autowired
@@ -21,10 +20,9 @@ import static org.junit.jupiter.api.Assertions.*;
             Game saved = repository.save(game);
 
             Game foundGame = repository.findById(game.getId()).orElse(null);
-            
+
 
             assertEquals(saved.getData(), foundGame.getData());
             assertEquals(saved.getId(), foundGame.getId());
         }
     }
-

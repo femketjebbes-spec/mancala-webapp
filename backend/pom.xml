@@ -98,11 +98,10 @@
                 <version>2.44.0</version>
                 <configuration>
                     <java>
-                    <!-- Vervang palantirJavaFormat door googleJavaFormat -->
-                    <googleJavaFormat>
-                    <version>1.22.0</version>
-                    <style>AOSP</style> <!-- AOSP gebruikt 4 spaties inspringing (fijn voor Java!), of laat weg voor standaard 2 spaties -->
-                    </googleJavaFormat>
+                        <cleanthat />
+                        <removeUnusedImports />
+                        <trimTrailingWhitespace />
+                        <endWithNewline />
                     </java>
                 </configuration>
             </plugin>
@@ -116,8 +115,5 @@
                 </configuration>
             </plugin>
         </plugins>
-    </build>
-
-
-
+    </build> 
 </project>

@@ -8,7 +8,6 @@ import com.mancala.backend.repository.GameRepository;
 
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import com.mancala.backend.dto.GameStateDto;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -58,7 +57,7 @@ public class GameController {
     repository.save(updated);
 
     return new ResponseEntity<>(dto, HttpStatus.OK);
-    
+
     }
-    
+
 }

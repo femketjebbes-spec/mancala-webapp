@@ -30,13 +30,13 @@ public class GameControllerIntegrationTest {
 
    @Test
    public void Post_creates_and_persists_a_game(){
-    
+
         ResponseEntity<GameStateDto> response = restTemplate.postForEntity("/api/games", null, GameStateDto.class);
 
         assertEquals(HttpStatus.CREATED, response.getStatusCode());
         assertNotNull(response.getBody());
         assertArrayEquals(new int[]{4,4,4,4,4,4,0,4,4,4,4,4,4,0}, response.getBody().getBoard());
-      
+
     }
 
     @Test
@@ -52,4 +52,3 @@ public class GameControllerIntegrationTest {
         assertEquals(5, board[1]);
     }
    }
-

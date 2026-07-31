@@ -22,7 +22,7 @@ public class Game {
     public Game(String data) {
         this.data = data;
     }
-    
+
     public Game(Long id, String data) {
         this.id = id;
         this.data = data;
@@ -44,5 +44,3 @@ public class Game {
         this.data = data;
     }
 }
-    
-

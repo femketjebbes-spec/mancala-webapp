@@ -1,10 +1,8 @@
 package com.mancala.backend.mapper;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
 
 import com.mancala.backend.dto.GameStateDto;
-import com.mancala.backend.mapper.GameMapper;
 import com.mancala.backend.model.Bowl;
 import com.mancala.backend.model.Kalaha;
 import com.mancala.backend.entity.Game;
@@ -37,8 +35,8 @@ public class GameMapperTest {
         assertNotNull(entity.getData());
         assertTrue(entity.getData().contains("\"board\":[4,4,4,4,4,4,0,4,4,4,4,4,4,0]"));
     }
-    
-    @Test 
+
+    @Test
     public void Maps_entity_to_dto_game_state() {
         Kalaha board = new Bowl("player1", "player2");
         GameMapper mapper = new GameMapper();
@@ -46,7 +44,7 @@ public class GameMapperTest {
 
         Game entity = mapper.toEntity(dto);
         GameStateDto dto2 = mapper.dtoFromJson(entity.getData());
-        
+
         assertArrayEquals(dto.getBoard(), dto2.getBoard());
         assertEquals(dto.getPlayer1(), dto2.getPlayer1());
         assertEquals(dto.getPlayer2(), dto2.getPlayer2());

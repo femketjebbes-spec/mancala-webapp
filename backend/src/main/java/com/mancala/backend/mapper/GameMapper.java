@@ -9,7 +9,7 @@ import com.mancala.backend.model.Bowl;
 
 @Component
 public class GameMapper {
-    
+
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     public GameStateDto toDto(Kalaha board) {
@@ -28,7 +28,7 @@ public class GameMapper {
 
     public Game toEntity(Kalaha board) {
         return toEntity(toDto(board));
-    } 
+    }
 
     public Game toEntity(GameStateDto dto) {
         try {
@@ -50,7 +50,7 @@ public class GameMapper {
     public Kalaha toDomain(Game game){
         GameStateDto dto = dtoFromJson(game.getData());
         Kalaha board = new Bowl(dto.getPlayer1(), dto.getPlayer2());
-    
+
     for (int i = 0; i < 14; i++) {
             board.getNeighbor(i).setContent(dto.getBoard()[i]);
         }

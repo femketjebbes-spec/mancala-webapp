@@ -69,8 +69,8 @@ public class MoveTest {
         assertEquals(0,bowl.getNeighbor(5).getContent());
         assertEquals(7,bowl.getNeighbor(6).getContent());
     }
-    
-    @Test 
+
+    @Test
     public void If_the_last_bead_ends_in_an_empty_bowl_of_a_different_player_its_opposites_contents_are_not_stolen(){
         var bowl = new Bowl("player1","player2");
         bowl.play();

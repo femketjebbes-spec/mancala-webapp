@@ -1,7 +1,7 @@
 package com.mancala.backend.model;
 
 public class Player {
-    
+
     private String name;
     private Player opponent;
     private boolean onTurn;
@@ -12,7 +12,7 @@ public class Player {
         this.onTurn = true;
         this.name = name;
     }
-    
+
     private Player(Player opponent, String name){
         this.opponent = opponent;
         this.onTurn = false;
@@ -49,7 +49,7 @@ public class Player {
             opponent.takeTurn();
         }
     }
-    
+
     private void takeTurn(){
         this.onTurn = true;
     }
