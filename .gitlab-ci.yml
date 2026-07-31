@@ -46,7 +46,7 @@ backend-build:
     - ./mvnw $MAVEN_CLI_OPTS clean package -DskipTests
   artifacts:
     paths:
-      - target/*.jar
+      - backend/target/*.jar
     expire_in: 1 day
  
 frontend-build:
@@ -74,6 +74,7 @@ backend-test:
     DOCKER_HOST: "tcp://docker:2375"
     DOCKER_TLS_CERTDIR: ""
     TESTCONTAINERS_RYUK_DISABLED: "true"
+    TESTCONTAINERS_CHECKS_DISABLE: "true"
   before_script:
     - cd backend
     - chmod +x mvnw
@@ -83,7 +84,7 @@ backend-test:
     when: always
     reports:
       junit:
-        - target/surefire-reports/*.xml
+        - backend/target/surefire-reports/*.xml
     expire_in: 1 week
 
 #geen frontendtesten
