@@ -40,9 +40,9 @@ backend-build:
   image: eclipse-temurin:21-jdk
   cache: *backend_cache
   before_script:
+    - cd backend
     - chmod +x mvnw
   script:
-    - cd backend
     - ./mvnw $MAVEN_CLI_OPTS clean package -DskipTests
   artifacts:
     paths:
@@ -75,9 +75,9 @@ backend-test:
     DOCKER_TLS_CERTDIR: ""
     TESTCONTAINERS_RYUK_DISABLED: "true"
   before_script:
+    - cd backend
     - chmod +x mvnw
   script:
-    - cd backend
     - ./mvnw $MAVEN_CLI_OPTS test
   artifacts:
     when: always
@@ -94,9 +94,9 @@ backend-dependency-check:
   image: eclipse-temurin:21-jdk
   cache: *backend_cache
   before_script:
+    - cd backend
     - chmod +x mvnw
   script:
-    - cd backend
     - ./mvnw $MAVEN_CLI_OPTS dependency-check:check
   artifacts:
     when: always
